@@ -18,7 +18,7 @@ reloj(); setInterval(reloj, 1000);
 const opciones = [
   { id: 'inicio', t: 'Inicio' },
   { id: 'apirest', t: 'APIREST', hijos: [
-      { id: 'api-publica', t: 'API pública (Picsum)' },
+      { id: 'api-publica', t: 'API pública (Frutas)' },
       { id: 'api-propia', t: 'API propia (JSON Server)' } ] },
   { id: 'articulos', t: 'Artículos' },
   { id: 'configuracion', t: 'Configuración', soloAdmin: true },
@@ -56,20 +56,40 @@ function vInicio() {
     <li>Perfil: ${esAdmin ? 'Administrador (acceso total)' : 'Usuario global (solo consulta)'}</li></ul></div>`;
 }
 
-// ---------- APIREST pública: Picsum (se consume con Fetch) ----------
+// ---------- APIREST pública (se consume con Fetch) ----------
+// Frutas que vende FrutiStock: se muestran como publicidad en lugar de fotos de computadores
+const FRUTAS = [
+  { emoji: '🍎', nombre: 'Manzanas',  lema: 'Crujientes y dulces, directo del campo.' },
+  { emoji: '🍐', nombre: 'Peras',     lema: 'Jugosas y suaves, ideales para el postre.' },
+  { emoji: '🍊', nombre: 'Naranjas',  lema: 'Vitamina C para empezar el día con energía.' },
+  { emoji: '🍌', nombre: 'Bananos',   lema: 'Energía natural en cada bocado.' },
+  { emoji: '🍓', nombre: 'Fresas',    lema: 'Frescas, rojas y llenas de sabor.' },
+  { emoji: '🥭', nombre: 'Mangos',    lema: 'El sabor tropical de nuestra tierra.' },
+  { emoji: '🍍', nombre: 'Piñas',     lema: 'Dulces y refrescantes todo el año.' },
+  { emoji: '🍉', nombre: 'Sandías',   lema: 'La fruta perfecta para los días de calor.' },
+  { emoji: '🍇', nombre: 'Uvas',      lema: 'Pequeñas, dulces y muy saludables.' },
+  { emoji: '🍋', nombre: 'Limones',   lema: 'Un toque ácido para todas tus recetas.' },
+  { emoji: '🍒', nombre: 'Cerezas',   lema: 'Pequeñas joyas rojas llenas de dulzura.' },
+  { emoji: '🍑', nombre: 'Duraznos',  lema: 'Suaves, aromáticos y deliciosos.' }
+];
+
 function vApiPublica() {
-  vista.innerHTML = `<div class="d-flex justify-content-between mb-3"><h2>API pública: Picsum Photos</h2>
-    <button class="btn btn-fruti" data-accion="cargarFotos">Cargar fotos</button></div><div class="row g-3" id="fotos"></div>`;
+  vista.innerHTML = `<div class="d-flex justify-content-between mb-3"><h2>API pública: Frutas FrutiStock</h2>
+    <button class="btn btn-fruti" data-accion="cargarFotos">Cargar frutas</button></div><div class="row g-3" id="fotos"></div>`;
 }
 async function cargarFotos() {
-  // GET a una API externa; no necesita nuestro servidor
+  // GET a una API externa; no necesita nuestro servidor (la conexión sigue igual)
   const r = await fetch('https://picsum.photos/v2/list?page=1&limit=12');
   const datos = await r.json();
-  document.getElementById('fotos').innerHTML = datos.map(f => `
-    <div class="col-12 col-sm-6 col-lg-4"><div class="tarjeta p-0">
-      <img class="foto" loading="lazy" alt="Foto de ${esc(f.author)}" src="https://picsum.photos/id/${esc(f.id)}/400/260">
-      <div class="p-3"><p class="mb-1">Autor: <strong>${esc(f.author)}</strong></p>
-      <a href="${esc(f.url)}" target="_blank" rel="noopener">Ver imagen original</a></div></div></div>`).join('');
+  document.getElementById('fotos').innerHTML = datos.map((f, i) => {
+    const fruta = FRUTAS[i % FRUTAS.length];
+    return `
+    <div class="col-12 col-sm-6 col-lg-4"><div class="tarjeta p-0 text-center">
+      <div style="font-size:5.5rem;padding:1.2rem 0;background:#fff3e0" aria-label="${esc(fruta.nombre)}">${fruta.emoji}</div>
+      <div class="p-3"><h5 class="mb-1">${esc(fruta.nombre)}</h5>
+      <p class="mb-1">${esc(fruta.lema)}</p>
+      <small class="text-muted">Referencia API #${esc(f.id)}</small></div></div></div>`;
+  }).join('');
 }
 
 // ---------- APIREST propia: muestra nuestra API de JSON Server ----------
