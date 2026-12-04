@@ -81,4 +81,4 @@ Navegador (index.html / app.html)
    └ localStorage: guarda la sesión {id, nombre, usuario, email, rol}
 Fuentes
 
-Guías de clase: "Cómo usar la API Fetch de JavaScript", "Instalar y configurar JSON Server"; ejemplo CRUD con Fetch del 20 de mayo; documentación de Bootstrap 5, JSON Server y Picsum Photos.
+Guías de clase: "Cómo usar la API Fetch de JavaScript", "Instalar y configurar JSON Server"; ejemplo CRUD con Fetch del 20 de mayo; documentación de Bootstrap 5, JSON Server.
