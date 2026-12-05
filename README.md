@@ -60,7 +60,7 @@ Base de datos no relacional con JSON Server (`backend/db.json`), con las colecci
 
 
 ## Video Evidencia
-https://youtu.be/ZZzPvCmd9wg
+[https://youtu.be/ZZzPvCmd9wg](https://youtu.be/dL3YCfNBHbM?si=67ecXPO0cf1eL9tC)
 
 
 ## Estructura
