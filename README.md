@@ -65,3 +65,7 @@ fruti-stock/
 ├── backend/   db.json, package.json        (API REST con JSON Server)
 ├── docs/      DER.md                       (diagrama de la base de datos)
 └── frontend/  index.html, app.html, css/style.css, js/api.js, js/login.js, js/app.js
+
+
+## Video Evidencia
+https://youtu.be/ZZzPvCmd9wg
