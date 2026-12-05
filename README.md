@@ -58,6 +58,11 @@ Los pequeños comerciantes suelen llevar el inventario en papel o en hojas suelt
 
 Base de datos no relacional con JSON Server (`backend/db.json`), con las colecciones `usuarios` y `articulos`. El diagrama y la descripción de campos están en `docs/DER.md`.
 
+
+## Video Evidencia
+https://youtu.be/ZZzPvCmd9wg
+
+
 ## Estructura
 
 ```text
@@ -66,6 +71,3 @@ fruti-stock/
 ├── docs/      DER.md                       (diagrama de la base de datos)
 └── frontend/  index.html, app.html, css/style.css, js/api.js, js/login.js, js/app.js
 
-
-## Video Evidencia
-https://youtu.be/ZZzPvCmd9wg
